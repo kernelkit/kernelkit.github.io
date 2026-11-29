@@ -16,21 +16,20 @@ tiers to denote level of support.
 Fully supported in default builds, verified continuously in regression test
 system, images included in releases:
 
+- [Banana Pi BPi-R3][12] (ARM64)
 - [Marvell CN9130][5] CRB (ARM64)
 - [Novarq Tactical-1000][22] (ARM64)
 - [GNS3][3]/Qemu[^1] (ARM64, x86_64)
 
 ### Tier 2
 
-Possibly Separate `defconfig` and may even use custom kernel.  Candidate
-for graduating to *Tier 1* support when HW is included in a regression
-test system and being part of default builds.
+Candidate for graduating to *Tier 1* support when HW is included in a
+regression test system and being part of default builds.
 
 - [Acer Connect Vero W6m][24] (ARM64)
 - [Banana Pi BPi-F3][25] (RISC-V)
 - [Banana Pi BPi-M1][26] (ARM)
 - [Banana Pi BPi-R2 Pro][27] (ARM64)
-- [Banana Pi BPi-R3][12] (ARM64)
 - [Banana Pi BPi-R3 Mini][13] (ARM64)
 - [Banana Pi BPi-R4][20] (ARM64)
 - [Banana Pi BPi-R64][19] (ARM64)
@@ -42,8 +41,7 @@ test system and being part of default builds.
 
 ### Tier 3
 
-Worked at one point but needs more attention to bring on par with the Infix
-boot sequence and testing:
+Worked at one point but is not continuously used and/or tested:
 
 - [Microchip LAN969x][23] EV23X71A (ARM64)
 - [Microchip SparX-5i][8] PCB135 (ARM64)
