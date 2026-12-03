@@ -16,39 +16,25 @@ video system does not find it.  The usual way is to look up the MAC
 address of the spare and edit the DHCP server before the swap, which is
 not what anyone wants to do from the top of a ladder.
 
-This post covers how a DHCP relay agent and option 82 tie the address
-to the port instead of the device, and how it is set up in a few clicks
-in Infix OS.  It ends with what is coming in Infix OS v27.01: a relay
-agent, from [dhcprelayd][] 3.0, and new DHCP pages in the web interface.
-
-dhcprelayd is free software.  It is our fork of the [Westermo][]
-[dhcp-helper][], which has been archived, with no release since 2018.
-We picked it up because a switch that gives each port its address should
-not depend on what one vendor keeps in-house.  dhcprelayd is developed
-in the open, where anyone can use it and send patches.
-
-### Finding a Server
-
-A device that starts without an address cannot ask anyone in
-particular, so it broadcasts.  [DHCP][dhcp] starts with a DHCPDISCOVER
-to everyone on the LAN, and any DHCP server that hears it may answer
-with an offer.
-
-Broadcasts stay on the LAN.  Routers do not forward them, so a server
-on another network never hears the request.  A site with twenty VLANs
-would need twenty DHCP servers, or one server with a leg in each.
+A DHCP relay agent with option 82 ties the address to the port instead
+of the device.  Infix OS v27.01 brings one, [dhcprelayd][] 3.0, along
+with new DHCP pages in the web interface that set it up in a few
+clicks.
 
 ### The Relay Agent
 
+A device that starts without an address broadcasts a DHCPDISCOVER to
+everyone on the LAN, and any [DHCP][dhcp] server that hears it may
+answer with an offer.  Routers do not forward broadcasts, so a server
+on another network never hears the request.
+
 A relay agent is the way around that.  It runs on a router or switch
 with an address on the client network, picks up the broadcasts, and
-sends them on as unicast to one or more DHCP servers.  The replies come
-back to the relay agent, which hands them to the clients.
-
-Before it sends a request on, the relay agent writes its own address on
-the client network in the request, as the gateway address, `giaddr`.
-That is how the server knows which subnet the client is on, and which
-pool to pick an address from.
+sends them on as unicast to one or more DHCP servers.  It also writes
+its own address on the client network in the request, as the gateway
+address, `giaddr`, which tells the server which subnet the client is on
+and which pool to pick an address from.  The replies come back the same
+way.
 
 ### Option 82
 
@@ -88,18 +74,11 @@ Infix OS takes care of both.  It can also run the server and the relay
 agent on the same device, so one switch on its own gives each of its
 ports an address.  That is the setup shown here, in the web interface.
 
-A device where DHCP is not set up has one card under Configuration,
-DHCP:
+Under Configuration, DHCP, *Set up* asks what the device should do,
+and sets up both the relay agent and the server that this case needs:
 
-![](/assets/img/webui-dhcp-not-set-up.png){: #fig3 width="730" }
-_**Figure 3**: The DHCP page before anything is set up._
-
-*Set up* asks what the device should do, in the words of the person
-standing in front of it.  Nobody has to know what a relay agent is, or
-that this case needs both a relay agent and a server:
-
-![](/assets/img/webui-dhcp-wizard.png){: #fig4 width="550" }
-_**Figure 4**: The setup wizard, with a fixed address per port on
+![](/assets/img/webui-dhcp-wizard.png){: #fig3 width="550" }
+_**Figure 3**: The setup wizard, with a fixed address per port on
 bridge `br0`._
 
 The wizard stages the result as any other change, so it can be read in
@@ -107,23 +86,21 @@ the changes pane before it is applied.  For the bridge above that is a
 static host for each port, matched on the circuit-id the relay agent
 adds.  *Preempt* is what lets the spare take over the address at once:
 
-![](/assets/img/webui-dhcp-static-hosts.png){: #fig5 width="700" }
-_**Figure 5**: The DHCP server, with one static host per port._
+![](/assets/img/webui-dhcp-static-hosts.png){: #fig4 width="700" }
+_**Figure 4**: The DHCP server, with one static host per port._
 
 The other half is the relay agent on the same bridge, with every port
 relayed from, and the port name as circuit-id:
 
-![](/assets/img/webui-dhcp-relay-ports.png){: #fig6 width="700" }
-_**Figure 6**: The relay agent, with the ports of the bridge._
+![](/assets/img/webui-dhcp-relay-ports.png){: #fig5 width="700" }
+_**Figure 5**: The relay agent, with the ports of the bridge._
 
-After that the page is the full view.  A port can be left out, marked
-as trusted when it leads to another relay agent, or given another
-circuit-id, and the server gets its other subnets, pools and options.
-Status, DHCP shows it working, here with the device on `e1` holding the
-first address:
+From there, a port can be left out, marked as trusted when it leads to
+another relay agent, or given another circuit-id.  Status, DHCP shows
+it working, here with the device on `e1` holding the first address:
 
-![](/assets/img/webui-dhcp-relay-status.png){: #fig7 width="745" }
-_**Figure 7**: Status of the relay agent, with counters and the last
+![](/assets/img/webui-dhcp-relay-status.png){: #fig6 width="745" }
+_**Figure 6**: Status of the relay agent, with counters and the last
 client on each port._
 
 The same is there without a browser, in the CLI, and over NETCONF and
@@ -141,9 +118,7 @@ br0                     2        2        0        2
 127.0.0.1                      2        2  2026-12-01 18:52:07
 </code></pre>
 
-Each port has its counters, and the client a request was last relayed
-for, with the address it got.  A dropped request is logged with the
-client, the port and the reason.
+A dropped request is logged with the client, the port and the reason.
 
 ### Coming in Infix OS v27.01
 
@@ -171,14 +146,13 @@ All of this lands in Infix OS v27.01:
 The relay agent is DHCPv4 only, and it always sets the gateway address,
 so every relaying switch needs an address in each VLAN it relays from.
 
-The relay agent is [dhcprelayd][], and it has a history.  It began as
-Simon Kelley's dhcp-helper, and [Westermo][] added bridge and option 82
-support in 2018, as dhcp-helper v2.0.  dhcprelayd 3.0 is the first
-release under the new name.  It comes with a new configuration file
-format, the option 82 policy, trusted and tagged ports, a status file
-with counters, a new test suite, and a long list of fixes.  It runs on
-any Linux system with a bridge, and its [ChangeLog][changelog] has the
-details.
+The relay agent is [dhcprelayd][].  It began as Simon Kelley's
+dhcp-helper, and [Westermo][] added bridge and option 82 support in
+2018, as [dhcp-helper][] v2.0.  dhcprelayd 3.0 is the first release
+under the new name, with a new configuration file format, the option 82
+policy, trusted and tagged ports, a status file with counters and a new
+test suite.  It runs on any Linux system with a bridge, and its
+[ChangeLog][changelog] has the details.
 
 [dhcp]: https://www.rfc-editor.org/rfc/rfc2131.html
 [dhcp-helper]: https://github.com/westermo/dhcp-helper
