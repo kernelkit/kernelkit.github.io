@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="190" viewBox="0 0 680 190" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e4572e"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4f8a3c"/>
+    </marker>
+    <marker id="k" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect width="680" height="190" fill="#ffffff"/>
+  <text x="20" y="22" fill="#333333">Two ports in, one port out</text>
+
+  <rect x="250" y="44" width="180" height="130" fill="#f5f5f5" stroke="#666666"/>
+  <text x="340" y="64" text-anchor="middle" fill="#555555">switch</text>
+
+  <text x="136" y="78" text-anchor="middle" fill="#333333">up to 1 Gbps</text>
+  <line x1="40" y1="90" x2="232" y2="90" stroke="#e4572e" stroke-width="8" marker-end="url(#r)"/>
+  <rect x="250" y="76" width="44" height="28" fill="#dae8fc" stroke="#6c8ebf"/>
+  <text x="272" y="95" text-anchor="middle" fill="#333333">e1</text>
+
+  <text x="136" y="128" text-anchor="middle" fill="#333333">up to 1 Gbps</text>
+  <line x1="40" y1="140" x2="232" y2="140" stroke="#4f8a3c" stroke-width="8" marker-end="url(#g)"/>
+  <rect x="250" y="126" width="44" height="28" fill="#dae8fc" stroke="#6c8ebf"/>
+  <text x="272" y="145" text-anchor="middle" fill="#333333">e2</text>
+
+  <path d="M294,90 C340,90 340,111 386,111" fill="none" stroke="#e4572e" stroke-width="3"/>
+  <path d="M294,140 C340,140 340,119 386,119" fill="none" stroke="#4f8a3c" stroke-width="3"/>
+
+  <rect x="386" y="101" width="44" height="28" fill="#d5e8d4" stroke="#82b366"/>
+  <text x="408" y="120" text-anchor="middle" fill="#333333">e3</text>
+  <text x="530" y="103" text-anchor="middle" fill="#333333">at most 1 Gbps</text>
+  <line x1="430" y1="115" x2="622" y2="115" stroke="#333333" stroke-width="8" marker-end="url(#k)"/>
+</svg>

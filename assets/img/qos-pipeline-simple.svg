@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="176" viewBox="0 0 680 176" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+  </defs>
+  <rect width="680" height="176" fill="#ffffff"/>
+  <text x="20" y="22" fill="#333333">A frame's way through the switch</text>
+
+  <text x="110" y="52" text-anchor="middle" fill="#555555">port it arrives on</text>
+  <text x="465" y="52" text-anchor="middle" fill="#555555">port it leaves by</text>
+  <line x1="215" y1="40" x2="215" y2="168" stroke="#bbbbbb" stroke-dasharray="4 4"/>
+
+  <line x1="2" y1="110" x2="18" y2="110" stroke="#333333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="20" y="64" width="180" height="92" fill="#dae8fc" stroke="#6c8ebf"/>
+  <text x="32" y="86" fill="#333333" font-weight="bold">1 Classify</text>
+  <text x="32" y="108" fill="#333333">Read the marking in</text>
+  <text x="32" y="126" fill="#333333">the frame, PCP or DSCP</text>
+  <text x="32" y="146" fill="#333333" font-weight="bold">→ priority 0 to 7</text>
+
+  <line x1="200" y1="110" x2="228" y2="110" stroke="#333333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="230" y="64" width="200" height="92" fill="#d5e8d4" stroke="#82b366"/>
+  <text x="242" y="86" fill="#333333" font-weight="bold">2 Queue</text>
+  <text x="242" y="108" fill="#333333">The priority selects a</text>
+  <text x="242" y="126" fill="#333333">traffic class, a queue</text>
+  <text x="242" y="146" fill="#333333">of its own on the port</text>
+
+  <line x1="430" y1="110" x2="458" y2="110" stroke="#333333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="460" y="64" width="200" height="92" fill="#d5e8d4" stroke="#82b366"/>
+  <text x="472" y="86" fill="#333333" font-weight="bold">3 Send</text>
+  <text x="472" y="108" fill="#333333">Pick the next queue to</text>
+  <text x="472" y="126" fill="#333333">send from: strict priority</text>
+  <text x="472" y="146" fill="#333333">or weighted sharing</text>
+  <line x1="660" y1="110" x2="676" y2="110" stroke="#333333" stroke-width="2" marker-end="url(#a)"/>
+
+</svg>
