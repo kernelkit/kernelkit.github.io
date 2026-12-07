@@ -1,6 +1,6 @@
 ---
-title: An Address for Every Port
-description: How DHCP relay and option 82 give the device on each port a fixed address, coming in Infix OS v27.01
+title: Quick and Easy Device Replacement
+description: DHCP option 82 and preempt give a spare the address of the device it replaces, coming in Infix OS v27.01
 author: troglobit
 date: 2026-12-02 09:00:00 +0100
 categories: [howto]
@@ -10,16 +10,17 @@ image:
   alt: dhcprelayd, DHCP relay agent with option 82
 ---
 
-A camera on port 3 breaks.  Someone unscrews it and mounts the spare,
-and the spare has to come up with the address of the old one, or the
-video system does not find it.  The usual way is to look up the MAC
-address of the spare and edit the DHCP server before the swap, which is
-not what anyone wants to do from the top of a ladder.
+A device on the plant floor stops answering, and part of the process
+goes dark on the operator's screen.  A service technician fetches a
+spare from the shelf and swaps the unit.  For the control system to
+find it, the spare has to come up with the same address as the old
+one, and the technician should not need a laptop, or a call to the
+network group, to make that happen.
 
 A DHCP relay agent with option 82 ties the address to the port instead
-of the device.  Infix OS v27.01 brings one, [dhcprelayd][] 3.0, along
-with new DHCP pages in the web interface that set it up in a few
-clicks.
+of the device, and the `preempt` setting lets the spare take over the
+address at once.  Both come in Infix OS v27.01, with [dhcprelayd][] 3.0
+and new DHCP pages in the web interface.
 
 ### The Relay Agent
 
@@ -50,29 +51,32 @@ gateway address is set, and option 82 added with the port and the name
 of the switch._
 
 A server that looks at option 82 can hand out addresses per port
-instead of per MAC address.  The camera on port `e1` gets 10.0.0.41,
-whatever camera it is.
+instead of per MAC address.  Whatever is plugged into port `e1` gets
+10.0.0.41.
 
 ![Three devices on ports e1 to e3 of a switch, which relays their requests with option 82 to a DHCP server that has one address per port](/assets/img/dhcp-relay-use-case.svg){: #fig2 width="700" }
 _**Figure 2**: A switch relaying from three ports to a DHCP server
 with one address set for each port._
 
-Two details decide if this works in practice.  The first is the lease
-of the old device.  It has usually not expired when the spare asks, so
-a server that plays by the book offers the spare another address, or
-none.  The server has to let the port win over the lease.
+### Preempt
 
-The second is the switch itself.  A switch floods a broadcast to its
-other ports before the CPU sees it, so the request also reaches the
-server, or the next relay agent, without option 82.  The switch has to
-trap DHCP requests to the CPU and leave the forwarding to the relay
-agent.
+One thing still stands in the way of a quick swap: the lease of the
+old device.  It has usually not expired when the spare asks for an
+address, so a server that plays by the book gives the spare another
+address, or none at all, and the technician is left waiting for the
+lease to run out.  With `preempt` set on a static host, the port wins
+over the lease and the spare gets the address right away.
+
+The switch itself is the other obstacle.  It normally floods a broadcast to
+its other ports before the CPU sees it, so the request would also reach the
+server, or the next relay agent, without option 82.  Infix OS traps DHCP
+requests to the CPU and leaves the forwarding to the relay agent.
 
 ### In Infix OS
 
-Infix OS takes care of both.  It can also run the server and the relay
-agent on the same device, so one switch on its own gives each of its
-ports an address.  That is the setup shown here, in the web interface.
+Infix OS can run the server and the relay agent on the same device, so
+one switch on its own gives each of its ports an address.  That is the
+setup shown here, in the web interface.
 
 Under Configuration, DHCP, *Set up* asks what the device should do,
 and sets up both the relay agent and the server that this case needs:
@@ -81,10 +85,10 @@ and sets up both the relay agent and the server that this case needs:
 _**Figure 3**: The setup wizard, with a fixed address per port on
 bridge `br0`._
 
-The wizard stages the result as any other change, so it can be read in
-the changes pane before it is applied.  For the bridge above that is a
-static host for each port, matched on the circuit-id the relay agent
-adds.  *Preempt* is what lets the spare take over the address at once:
+The wizard stages the result like any other change, so you can read it
+in the changes pane before applying it.  For the bridge above that is
+a static host for each port, matched on the circuit-id the relay agent
+adds, and *Preempt*, so the spare takes over the address at once:
 
 ![](/assets/img/webui-dhcp-static-hosts.png){: #fig4 width="700" }
 _**Figure 4**: The DHCP server, with one static host per port._
@@ -103,8 +107,7 @@ it working, here with the device on `e1` holding the first address:
 _**Figure 6**: Status of the relay agent, with counters and the last
 client on each port._
 
-The same is there without a browser, in the CLI, and over NETCONF and
-RESTCONF:
+The CLI shows the same, as do NETCONF and RESTCONF:
 
 <pre class="cli"><code>admin@example:/> <b>show dhcp-relay</b>
 br0              : gateway address 192.168.1.1
