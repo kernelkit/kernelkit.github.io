@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -15 800 400" width="800" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+  <title>Network boot and provisioning from an Infix unit</title>
+  <style>
+    .fg     { fill: #1f2328; }
+    .muted  { fill: #59636e; }
+    .mono   { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+    .box    { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
+    .port   { fill: #ffffff; stroke: #59636e; stroke-width: 1.5; }
+    .lan    { stroke: #59636e; stroke-width: 2; fill: none; }
+    .tftp   { stroke: #1a7f37; stroke-width: 2.5; fill: none; }
+    .green  { fill: #1a7f37; }
+  </style>
+  <rect x="0" y="-15" width="100%" height="100%" rx="12" fill="#ffffff"/>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="green"/>
+    </marker>
+  </defs>
+
+  <!-- Infix unit -->
+  <rect class="box" x="20" y="30" width="290" height="300" rx="8"/>
+  <text class="fg" x="165" y="60" text-anchor="middle" font-weight="600" font-size="16">Infix unit</text>
+  <text class="muted" x="165" y="80" text-anchor="middle" font-size="12">DHCP server and TFTP server</text>
+
+  <text class="muted" x="44" y="118" font-size="12">TFTP root</text>
+  <text class="fg mono" x="44" y="138">/var/lib/tftpboot/</text>
+  <text class="fg mono" x="44" y="156" xml:space="preserve">  fallback.itb</text>
+  <text class="fg mono" x="44" y="174" xml:space="preserve">  boot.itb</text>
+  <text class="fg mono" x="44" y="192" xml:space="preserve">  00-11-22-33-44-55/</text>
+  <text class="fg mono" x="44" y="210" xml:space="preserve">    config.xml</text>
+
+  <text class="muted" x="44" y="250" font-size="12">DHCP boot parameters</text>
+  <text class="fg mono" x="44" y="270">subnet 192.168.2.0/24</text>
+  <text class="fg mono" x="44" y="288" xml:space="preserve">  boot file fallback.itb</text>
+
+  <rect class="port" x="286" y="167" width="48" height="26" rx="4"/>
+  <text class="fg mono" x="310" y="184" text-anchor="middle">eth1</text>
+
+  <!-- Client network -->
+  <path class="lan" d="M334,180 H420"/>
+  <path class="lan" d="M420,75 V285"/>
+  <path class="tftp" d="M420,75 H556" marker-end="url(#ag)"/>
+  <path class="tftp" d="M420,180 H556" marker-end="url(#ag)"/>
+  <path class="tftp" d="M420,285 H556" marker-end="url(#ag)"/>
+  <text class="green mono" x="488" y="67" text-anchor="middle">fallback.itb</text>
+  <text class="green mono" x="488" y="172" text-anchor="middle">boot.itb</text>
+  <text class="green mono" x="488" y="277" text-anchor="middle">config.xml</text>
+
+  <!-- Clients -->
+  <rect class="box" x="560" y="47" width="220" height="56" rx="6"/>
+  <text class="fg" x="670" y="71" text-anchor="middle" font-weight="600">Failed unit</text>
+  <text class="muted" x="670" y="90" text-anchor="middle" font-size="12">boots the fallback image</text>
+
+  <rect class="box" x="560" y="152" width="220" height="56" rx="6"/>
+  <text class="fg" x="670" y="176" text-anchor="middle" font-weight="600">New board</text>
+  <text class="muted" x="670" y="195" text-anchor="middle" font-size="12">netboots, then installs to eMMC</text>
+
+  <rect class="box" x="560" y="257" width="220" height="56" rx="6"/>
+  <text class="fg" x="670" y="281" text-anchor="middle" font-weight="600">IP phone</text>
+  <text class="muted" x="670" y="300" text-anchor="middle" font-size="12">fetches its configuration</text>
+
+  <text class="muted" x="488" y="335" text-anchor="middle" font-size="12">Client network 192.168.2.0/24</text>
+</svg>
