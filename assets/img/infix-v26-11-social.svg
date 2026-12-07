@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1" fill="#1b222c"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="#0d1117"/>
+  <rect width="1280" height="640" fill="url(#dots)"/>
+
+  <g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+    <text x="100" y="155" font-size="42" font-weight="bold" fill="#8b949e">Infix</text>
+    <text x="98" y="280" font-size="136" font-weight="bold" fill="#e6edf3" letter-spacing="-2">v26.11</text>
+    <text x="100" y="352" font-size="34" font-weight="bold" fill="#e6edf3">Patch releases, CVE triage,</text>
+    <text x="100" y="396" font-size="34" font-weight="bold" fill="#e6edf3">TSN and alarms</text>
+    <rect x="100" y="436" width="145" height="42" rx="21" fill="#1f6feb"/>
+    <text x="172.5" y="464" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">released</text>
+    <text x="265" y="464" font-size="20" fill="#8b949e">455 commits</text>
+    <text x="100" y="560" font-size="22" fill="#8b949e">kernelkit.org</text>
+    <text x="670" y="185" font-size="32" font-weight="bold" fill="#e6edf3">bitVakt CVE Triage, v26.11</text>
+  </g>
+
+  <g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="18" fill="#a0a8b3">
+
+    <text x="670" y="256">not built</text>
+    <rect x="850" y="235" width="340" height="32" rx="4" fill="#161b22" stroke="#21262d"/>
+    <rect x="850" y="235" width="300" height="32" rx="4" fill="#58a6ff"/>
+
+    <text x="670" y="328">already patched</text>
+    <rect x="850" y="307" width="340" height="32" rx="4" fill="#161b22" stroke="#21262d"/>
+    <rect x="850" y="307" width="130" height="32" rx="4" fill="#8b949e"/>
+
+    <text x="670" y="400">not reachable</text>
+    <rect x="850" y="379" width="340" height="32" rx="4" fill="#161b22" stroke="#21262d"/>
+    <rect x="850" y="379" width="80" height="32" rx="4" fill="#8b949e"/>
+
+    <text x="670" y="472">affected, fixed</text>
+    <rect x="850" y="451" width="340" height="32" rx="4" fill="#161b22" stroke="#21262d"/>
+    <rect x="850" y="451" width="24" height="32" rx="4" fill="#f0883e"/>
+  </g>
+</svg>
